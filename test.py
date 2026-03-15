@@ -36,7 +36,7 @@ checkpoint = torch.load(
 )
 policy.load_state_dict(checkpoint["model_state_dict"])
 
-policy.eval()   # 🔥 非常重要：切换到评估模式
+policy.eval()   #切换到评估模式
 
 
 def select_action(state):
@@ -72,14 +72,5 @@ for episode in range(num_test_episodes):
 
         time.sleep(0.01)   # 控制速度（可删）
 
-    all_rewards.append(total_reward)
-
-    print(f"Test Episode {episode+1}: Reward = {total_reward}")
-
 env.close()
 
-print("\n==============================")
-print("测试完成")
-print(f"平均奖励: {np.mean(all_rewards):.2f}")
-print(f"最高奖励: {np.max(all_rewards):.2f}")
-print("==============================")
