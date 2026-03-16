@@ -5,22 +5,23 @@ import numpy as np
 import flappy_bird_gymnasium
 import time
 
+# 策略网络
 class PolicyNetwork(nn.Module):
     def __init__(self, state_dim, action_dim):
         super(PolicyNetwork, self).__init__()
-
         self.net = nn.Sequential(
             nn.Linear(state_dim, 128),
             nn.ReLU(),
-            nn.Linear(128, action_dim),
+            nn.Linear(128, 64),
+            nn.ReLU(),
+            nn.Linear(64, action_dim),
             nn.Softmax(dim=-1)
         )
 
     def forward(self, x):
         return self.net(x)
 
-
-model_path = "reinforce_flappy_bird\checkpoints\policy_episode_11000.pth"
+model_path = "reinforce_baseline_flappy_bird\checkpoints\model_episode.pth"
 
 env = gym.make("FlappyBird-v0", render_mode="human")
 
@@ -34,7 +35,7 @@ checkpoint = torch.load(
     map_location=torch.device("cpu"),
     weights_only=False
 )
-policy.load_state_dict(checkpoint["model_state_dict"])
+policy.load_state_dict(checkpoint["policy_state_dict"])
 
 policy.eval()   #切换到评估模式
 
